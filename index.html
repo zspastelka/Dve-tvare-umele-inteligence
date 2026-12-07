@@ -46,6 +46,40 @@ body{font-family:Arial,sans-serif;background:#f4f6f8;margin:0;padding:20px}
 .footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #d8dee8;padding:18px 0 5px;margin-top:25px;color:inherit;font-size:16px}
 .footer a{color:#0645ad}
 @media(max-width:650px){.header{justify-content:center}.header-left,.header-right{flex:1 1 40%}.header-center{order:3;flex-basis:100%}.header-right{text-align:right}}
+
+/* CO JSME SI Z PROJEKTU ODNESLI */
+.learning-outcome {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 0 0 25px;
+}
+.learning-outcome h2 {
+  margin: 0 0 15px;
+  text-align: center;
+  font-size: 22px;
+  color: #333;
+}
+.learning-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+.learning-item {
+  background: #f4f6f8;
+  border-radius: 8px;
+  padding: 14px;
+}
+.learning-item h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  color: #315f91;
+}
+.learning-item p {
+  margin: 0;
+  line-height: 1.5;
+}
+
 </style>
 </head>
 <body>
@@ -57,17 +91,25 @@ body{font-family:Arial,sans-serif;background:#f4f6f8;margin:0;padding:20px}
     </div>
     <div class="header-center">
       <h1>Dvě tváře umělé inteligence</h1>
-      <h2><b>Jak žáci přemýšlejí o umělé inteligenci</b></h2>
+<section class="learning-outcome">
+  <h2>Co jsme si z projektu odnesli</h2>
+  <div class="learning-columns">
+    <div class="learning-item">
+      <h3>Co jsme dělali</h3>
+      <p>Zamýšleli jsme se nad tím, jak AI ovlivňuje náš každodenní život. Ve vlastních plakátech jsme zachytili její přínosy, možnosti i rizika – například pomoc při práci a tvorbě, manipulaci nebo deepfake.</p>
     </div>
-    <div class="header-right"><img src="logo-zs-pastelka.png" alt="ZŠ a MŠ Pastelka"></div>
+    <div class="learning-item">
+      <h3>Co jsme se naučili</h3>
+      <p>Přemýšlet o umělé inteligenci z různých pohledů a rozlišovat situace, ve kterých nám může pomáhat, od těch, ve kterých může přinášet rizika.</p>
+    </div>
+    <div class="learning-item">
+      <h3>Co jsme si uvědomili</h3>
+      <p>Umělá inteligence má dvě tváře. Záleží na tom, jak ji používáme, a je důležité zachovat si vlastní úsudek a ověřovat informace.</p>
+    </div>
   </div>
+</section>
 
-  <section id="method" aria-label="O galerii plakátů a způsobu práce">
-    <b class="method-label">Jak jsme pracovali:</b>
-    <p>Zamýšleli jsme se nad tím, jak umělá inteligence ovlivňuje náš každodenní život. Ve vlastních plakátech jsme zachytili její možnosti, příležitosti i rizika – od pomoci při práci a tvorbě až po manipulaci, deepfake a otázky důvěryhodnosti informací.</p>
-  </section>
-
-  <div class="grid" id="board">
+<div class="grid" id="board">
     <article class="case"><h3>Plakát 1</h3><img src="img/01.jpg" alt="Žákovský plakát: AI v pracovním světě" loading="lazy"><p class="case-caption">AI v pracovním světě</p></article>
     <article class="case"><h3>Plakát 2</h3><img src="img/02.jpg" alt="Žákovský plakát: Když člověk přemýšlí s AI" loading="lazy"><p class="case-caption">Když člověk přemýšlí s AI</p></article>
     <article class="case"><h3>Plakát 3</h3><img src="img/04.jpg" alt="Žákovský plakát: Jak poznat obsah vytvořený AI" loading="lazy"><p class="case-caption">Jak poznat obsah vytvořený AI</p></article>
