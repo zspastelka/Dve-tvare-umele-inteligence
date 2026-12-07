@@ -46,6 +46,40 @@ body{font-family:Arial,sans-serif;background:#f4f6f8;margin:0;padding:20px}
 .footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #d8dee8;padding:18px 0 5px;margin-top:25px;color:inherit;font-size:16px}
 .footer a{color:#0645ad}
 @media(max-width:650px){.header{justify-content:center}.header-left,.header-right{flex:1 1 40%}.header-center{order:3;flex-basis:100%}.header-right{text-align:right}}
+
+/* CO JSME SI Z PROJEKTU ODNESLI */
+.learning-outcome {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 0 0 25px;
+}
+.learning-outcome h2 {
+  margin: 0 0 15px;
+  text-align: center;
+  font-size: 22px;
+  color: #333;
+}
+.learning-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+.learning-item {
+  background: #f4f6f8;
+  border-radius: 8px;
+  padding: 14px;
+}
+.learning-item h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  color: #315f91;
+}
+.learning-item p {
+  margin: 0;
+  line-height: 1.5;
+}
+
 </style>
 </head>
 <body>
@@ -79,6 +113,25 @@ body{font-family:Arial,sans-serif;background:#f4f6f8;margin:0;padding:20px}
     <article class="case"><h3>Plakát 9</h3><img src="img/11.jpg" alt="Žákovský plakát: Příležitosti a rizika AI" loading="lazy"><p class="case-caption">Příležitosti a rizika AI</p></article>
     <article class="case"><h3>Plakát 10</h3><img src="img/12.jpg" alt="Žákovský plakát: Umělá inteligence a budoucnost práce" loading="lazy"><p class="case-caption">Umělá inteligence a budoucnost práce</p></article>
   </div>
+
+<section class="learning-outcome">
+  <h2>Co jsme si z projektu odnesli</h2>
+  <div class="learning-columns">
+    <div class="learning-item">
+      <h3>Co jsme dělali</h3>
+      <p>Zamýšleli jsme se nad tím, jak umělá inteligence ovlivňuje náš každodenní život. Ve vlastních plakátech jsme zachytili její možnosti, příležitosti i rizika.</p>
+    </div>
+    <div class="learning-item">
+      <h3>Co jsme se naučili</h3>
+      <p>Všímat si různých způsobů využití AI a přemýšlet o jejích přínosech i možných nebezpečích, například v souvislosti s deepfake a manipulací.</p>
+    </div>
+    <div class="learning-item">
+      <h3>Co jsme si uvědomili</h3>
+      <p>Umělá inteligence může být užitečným pomocníkem, ale také nástrojem k šíření nepravdivého nebo zavádějícího obsahu. Záleží na tom, jak ji používáme a jak kriticky její výstupy hodnotíme.</p>
+    </div>
+  </div>
+</section>
+
 
 
 </div>
