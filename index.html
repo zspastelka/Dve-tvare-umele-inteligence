@@ -89,6 +89,26 @@ body{font-family:Arial,sans-serif;background:#f4f6f8;margin:0;padding:20px}
 .learning-item p,.learn-item p{margin:0}
 @media(max-width:650px){.learning-outcome{padding:15px}}
 
+
+/* INTERAKTIVNÍ AKTIVITA – JEDNA AI, DVĚ TVÁŘE */
+.activity{background:#fff;border:1px solid #d6e5f6;border-radius:16px;padding:22px;margin:26px 0 22px;box-shadow:0 3px 12px #20334a0a}
+.activity-intro{line-height:1.6;color:#475569;margin:0 0 16px}
+.activity-card{background:#f5f8fc;border:1px solid #dbe5f1;border-radius:12px;padding:18px;margin-top:14px}
+.activity-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#52657b;font-size:14px;font-weight:700}
+.activity-progress{height:8px;background:#e5edf7;border-radius:20px;overflow:hidden;margin:10px 0 18px}
+.activity-progress span{display:block;height:100%;width:0;background:#4a90e2;transition:width .2s}
+.activity-question{font-size:19px;line-height:1.45;margin:10px 0}
+.activity-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.activity-options button,.activity-next,.activity-restart{border:1px solid #9bb9dc;background:#fff;color:#23476e;border-radius:10px;padding:12px;font-weight:700;font-size:15px;cursor:pointer}
+.activity-options button:hover,.activity-next:hover,.activity-restart:hover{background:#eaf2fb}
+.activity-options button:disabled{cursor:default;opacity:.72}
+.activity-feedback{margin-top:14px;padding:14px;border-radius:10px;background:#eaf2fb;line-height:1.55}
+.activity-feedback strong{display:block;margin-bottom:4px}
+.activity-next,.activity-restart{margin-top:14px;background:#315f91;color:white;border-color:#315f91}
+.activity-next:hover,.activity-restart:hover{background:#244b75;color:white}
+.activity-result{text-align:center;background:#f5f8fc;border-radius:12px;padding:20px;line-height:1.6}
+@media(max-width:700px){.activity{padding:15px}.activity-options{grid-template-columns:1fr}.activity-question{font-size:17px}}
+
 </style>
 </head>
 <body>
@@ -140,8 +160,27 @@ body{font-family:Arial,sans-serif;background:#f4f6f8;margin:0;padding:20px}
   </div>
 
 
-
-
+  <section class="activity" id="jedna-ai-dve-tvare">
+    <h2>Jedna AI, dvě tváře</h2>
+    <p class="activity-intro">Umělá inteligence může pomáhat, ale někdy také škodit nebo někoho ohrozit. Projdi si osm situací a rozhodni, jestli v nich převažuje přínos, riziko, nebo záleží na způsobu použití. U některých situací je důležité přemýšlet i nad tím, za jakých podmínek je AI užitečná.</p>
+    <div id="aiActivity">
+      <div class="activity-meta"><span id="activityCount">Situace 1 z 8</span><span id="activityScore">Zatím správně: 0</span></div>
+      <div class="activity-progress" aria-label="Postup aktivitou"><span id="activityBar"></span></div>
+      <div class="activity-card">
+        <div class="activity-meta" id="activityTag">Situace 1</div>
+        <h3 class="activity-question" id="activityQuestion"></h3>
+        <p id="activityDetail"></p>
+        <div class="activity-options" id="activityOptions">
+          <button type="button" data-choice="benefit">Přínos AI</button>
+          <button type="button" data-choice="risk">Riziko AI</button>
+          <button type="button" data-choice="both">Obojí – záleží na použití</button>
+        </div>
+        <div class="activity-feedback" id="activityFeedback" hidden aria-live="polite"></div>
+        <button class="activity-next" id="activityNext" type="button" hidden>Další situace</button>
+      </div>
+    </div>
+    <div class="activity-result" id="activityResult" hidden aria-live="polite"></div>
+  </section>
 
 </div>
 
@@ -171,6 +210,69 @@ function closeViewer(){
 document.getElementById("close").addEventListener("click",closeViewer);
 viewer.addEventListener("click",event=>{if(event.target===viewer)closeViewer();});
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeViewer();});
+
+const activityScenarios=[
+ {title:"AI pomáhá s učením",detail:"Žák nerozumí matematickému příkladu. Požádá AI o vysvětlení postupu, potom příklad sám vyřeší a zkontroluje si výsledek.",answer:"benefit",why:"AI tu slouží jako pomocník při učení. Žák nepřebírá hotovou práci, ale díky vysvětlení lépe porozumí postupu."},
+ {title:"Falešná fotografie",detail:"Někdo vytvoří pomocí AI realistickou fotografii události, která se nikdy nestala, a zveřejní ji jako skutečnou zprávu.",answer:"risk",why:"Vymyšlený obrázek je vydáván za důkaz. Může zmást ostatní a šířit nepravdivé informace."},
+ {title:"AI pomáhá lékaři",detail:"Lékař využije AI jako pomocníka při prohlížení zdravotních snímků. Výsledek ale sám odborně posoudí a rozhodne o dalším postupu.",answer:"benefit",why:"AI může odborníkovi pomoci všimnout si důležitých detailů. Odpovědnost za posouzení a rozhodnutí však zůstává na člověku."},
+ {title:"Hotový úkol bez přemýšlení",detail:"Žák zadá AI domácí úkol, celý výsledek bez kontroly zkopíruje a odevzdá jako vlastní práci.",answer:"risk",why:"Žák se připravuje o možnost učit se a navíc vydává cizí vytvořenou práci za svou. AI by měla podporovat vlastní přemýšlení, ne ho nahrazovat."},
+ {title:"Překladač na cestách",detail:"Člověk použije AI k překladu jídelního lístku nebo krátkého rozhovoru v cizím jazyce. U důležitých informací si překlad raději ověří.",answer:"both",why:"AI usnadňuje dorozumění, ale překlad nemusí být vždy přesný. U důležitých sdělení je proto vhodná kontrola."},
+ {title:"Falešný hlas známé osoby",detail:"Někdo vytvoří AI napodobeninu hlasu spolužáka a pošle ostatním nahrávku, ve které údajně říká něco urážlivého.",answer:"risk",why:"Napodobený hlas může poškodit pověst člověka a vyvolat konflikt. Nahrávku není správné bez ověření šířit."},
+ {title:"AI pomáhá komunikovat",detail:"Člověk, který má potíže s mluvením, používá nástroj s AI, aby mohl snadněji vyjádřit své myšlenky.",answer:"benefit",why:"AI může zpřístupnit komunikaci a pomoci člověku zapojit se do běžných činností. Je důležité respektovat jeho soukromí a rozhodování."},
+ {title:"Doporučování obsahu",detail:"Sociální síť pomocí AI vybírá videa, která by se uživateli mohla líbit. Uživatel pak tráví sledováním doporučeného obsahu stále více času.",answer:"both",why:"Doporučování může pomoci najít zajímavý obsah, ale také člověka uzavřít do jednostranné nabídky a podporovat dlouhé používání aplikace. Je dobré vědomě rozhodovat, čemu věnujeme čas."}
+];
+let activityIndex=0,activityCorrect=0,activityAnswered=false;
+const activityCount=document.getElementById("activityCount");
+const activityScore=document.getElementById("activityScore");
+const activityBar=document.getElementById("activityBar");
+const activityTag=document.getElementById("activityTag");
+const activityQuestion=document.getElementById("activityQuestion");
+const activityDetail=document.getElementById("activityDetail");
+const activityOptions=document.getElementById("activityOptions");
+const activityFeedback=document.getElementById("activityFeedback");
+const activityNext=document.getElementById("activityNext");
+const activityResult=document.getElementById("activityResult");
+function renderActivity(){
+ const item=activityScenarios[activityIndex];
+ activityAnswered=false;
+ activityCount.textContent="Situace "+(activityIndex+1)+" z "+activityScenarios.length;
+ activityScore.textContent="Zatím správně: "+activityCorrect;
+ activityBar.style.width=(activityIndex/activityScenarios.length*100)+"%";
+ activityTag.textContent="Situace "+(activityIndex+1);
+ activityQuestion.textContent=item.title;
+ activityDetail.textContent=item.detail;
+ activityFeedback.hidden=true;
+ activityNext.hidden=true;
+ activityNext.textContent=activityIndex===activityScenarios.length-1?"Zobrazit shrnutí":"Další situace";
+ activityOptions.querySelectorAll("button").forEach(button=>{button.disabled=false;button.setAttribute("aria-pressed","false");});
+}
+activityOptions.addEventListener("click",event=>{
+ const button=event.target.closest("button[data-choice]");
+ if(!button||activityAnswered)return;
+ activityAnswered=true;
+ const item=activityScenarios[activityIndex];
+ const correct=button.dataset.choice===item.answer;
+ if(correct)activityCorrect++;
+ activityScore.textContent="Zatím správně: "+activityCorrect;
+ activityOptions.querySelectorAll("button").forEach(option=>{option.disabled=true;option.setAttribute("aria-pressed",String(option===button));});
+ activityFeedback.hidden=false;
+ activityFeedback.innerHTML="<strong>"+(correct?"Dobře! Tvoje odpověď vystihuje situaci.":"Zkus se podívat na situaci z jiného úhlu.")+"</strong>"+item.why;
+ activityNext.hidden=false;
+});
+activityNext.addEventListener("click",()=>{
+ if(!activityAnswered)return;
+ activityIndex++;
+ if(activityIndex<activityScenarios.length){renderActivity();return;}
+ document.getElementById("aiActivity").hidden=true;
+ activityResult.hidden=false;
+ activityBar.style.width="100%";
+ activityResult.innerHTML="<h3>Dokončil/a jsi všech osm situací!</h3><p>Vystihl/a jsi "+activityCorrect+" z "+activityScenarios.length+" situací. Nejde jen o počet správných odpovědí – důležité je, že dokážeš přemýšlet o přínosech, rizicích a okolnostech použití AI.</p><p><strong>Zapamatuj si:</strong> Umělá inteligence sama o sobě není jen dobrá, nebo špatná. Rozhoduje také to, k čemu ji používáme, jak ověřujeme její výstupy a zda při tom respektujeme ostatní.</p><button class='activity-restart' id='activityRestart' type='button'>Zkusit znovu</button>";
+ document.getElementById("activityRestart").addEventListener("click",()=>{
+  activityIndex=0;activityCorrect=0;activityResult.hidden=true;document.getElementById("aiActivity").hidden=false;renderActivity();
+ });
+});
+renderActivity();
+
 </script>
 </body>
 </html>
