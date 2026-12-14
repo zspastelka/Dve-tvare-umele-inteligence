@@ -383,7 +383,7 @@ activityNext.addEventListener("click",()=>{
  document.getElementById("aiActivity").hidden=true;
  activityResult.hidden=false;
  activityBar.style.width="100%";
- activityResult.innerHTML="<h3>Dokončil/a jsi všech osm situací!</h3><p>Vystihl/a jsi "+activityCorrect+" z "+activityScenarios.length+" situací. Nejde jen o počet správných odpovědí – důležité je, že dokážeš přemýšlet o přínosech, rizicích a okolnostech použití AI.</p><p><strong>Zapamatuj si:</strong> Umělá inteligence sama o sobě není jen dobrá, nebo špatná. Rozhoduje také to, k čemu ji používáme, jak ověřujeme její výstupy a zda při tom respektujeme ostatní.</p><button class='activity-restart' id='activityRestart' type='button'>Zkusit znovu</button>";
+ activityResult.innerHTML="<p>Vystihl/a jsi "+activityCorrect+" z "+activityScenarios.length+" situací.</p><p><strong>Zapamatuj si:</strong> Umělá inteligence sama o sobě není jen dobrá, nebo špatná. Rozhoduje také to, k čemu ji používáme, jak ověřujeme její výstupy a zda při tom respektujeme ostatní.</p><button class='activity-restart' id='activityRestart' type='button'>Zkusit znovu</button>";
  document.getElementById("activityRestart").addEventListener("click",()=>{
   activityIndex=0;activityCorrect=0;activityResult.hidden=true;document.getElementById("aiActivity").hidden=false;renderActivity();
  });
