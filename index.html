@@ -373,7 +373,7 @@ activityOptions.addEventListener("click",event=>{
  activityScore.textContent="Zatím správně: "+activityCorrect;
  activityOptions.querySelectorAll("button").forEach(option=>{option.disabled=true;option.setAttribute("aria-pressed",String(option===button));});
  activityFeedback.hidden=false;
- activityFeedback.innerHTML="<strong>"+(correct?"Dobře! Tvoje odpověď vystihuje situaci.":"Zkus se podívat na situaci z jiného úhlu.")+"</strong>"+item.why;
+ activityFeedback.innerHTML="<strong>"+(correct?"Správně!":"Chybně.")+"</strong>"+item.why;
  activityNext.hidden=false;
 });
 activityNext.addEventListener("click",()=>{
