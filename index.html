@@ -388,7 +388,7 @@ activityNext.addEventListener("click",()=>{
  document.getElementById("aiActivity").hidden=true;
  activityResult.hidden=false;
  activityBar.style.width="100%";
- activityResult.innerHTML="<p>Vystihl/a jsi "+activityCorrect+" z "+activityScenarios.length+" situací.</p><p><strong>Zapamatuj si:</strong> AI není sama o sobě dobrá ani špatná. Záleží na tom, jak ji používáme, jestli si ověřujeme, co nám ukáže, a jestli tím neubližujeme ostatním.</p><button class='activity-restart' id='activityRestart' type='button'>Zkusit znovu</button>";
+ activityResult.innerHTML="<p>Vystihl/a jsi "+activityCorrect+" z "+activityScenarios.length+" situací.</p><p>AI není sama o sobě dobrá ani špatná. Záleží na tom, jak ji používáme, jestli si ověřujeme, co nám ukáže, a jestli tím neubližujeme ostatním.</p><button class='activity-restart' id='activityRestart' type='button'>Zkusit znovu</button>";
  document.getElementById("activityRestart").addEventListener("click",()=>{
   activityIndex=0;activityCorrect=0;activityResult.hidden=true;document.getElementById("aiActivity").hidden=false;renderActivity();
  });
