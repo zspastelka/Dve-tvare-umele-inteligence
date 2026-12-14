@@ -285,7 +285,6 @@ footer,.footer{color:var(--muted,#64748b)}
       <div class="activity-meta"><span id="activityCount">Situace 1 z 8</span><span id="activityScore">Zatím správně: 0</span></div>
       <div class="activity-progress" aria-label="Postup aktivitou"><span id="activityBar"></span></div>
       <div class="activity-card">
-        <div class="activity-meta" id="activityTag">Situace 1</div>
         <h3 class="activity-question" id="activityQuestion"></h3>
         <p id="activityDetail"></p>
         <div class="activity-options" id="activityOptions">
@@ -343,7 +342,6 @@ let activityIndex=0,activityCorrect=0,activityAnswered=false;
 const activityCount=document.getElementById("activityCount");
 const activityScore=document.getElementById("activityScore");
 const activityBar=document.getElementById("activityBar");
-const activityTag=document.getElementById("activityTag");
 const activityQuestion=document.getElementById("activityQuestion");
 const activityDetail=document.getElementById("activityDetail");
 const activityOptions=document.getElementById("activityOptions");
@@ -356,7 +354,6 @@ function renderActivity(){
  activityCount.textContent="Situace "+(activityIndex+1)+" z "+activityScenarios.length;
  activityScore.textContent="Zatím správně: "+activityCorrect;
  activityBar.style.width=(activityIndex/activityScenarios.length*100)+"%";
- activityTag.textContent="Situace "+(activityIndex+1);
  activityQuestion.textContent=item.title;
  activityDetail.textContent=item.detail;
  activityFeedback.hidden=true;
